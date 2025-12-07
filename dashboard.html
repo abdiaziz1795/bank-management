@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SecureBank</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <a href="dashboard.html" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-university text-white text-xl"></i>
+                        </div>
+                        <span class="text-xl font-bold text-blue-800">SecureBank</span>
+                    </a>
+                    <div class="hidden md:block">
+                        <div class="text-sm text-gray-500">Welcome back,</div>
+                        <div class="font-semibold" id="userName">Loading...</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-6">
+                    <a href="dashboard.html" class="text-blue-600 font-semibold flex items-center space-x-2">
+                        <i class="fas fa-home"></i>
+                        <span class="hidden md:inline">Dashboard</span>
+                    </a>
+                    <a href="accounts.html" class="text-gray-600 hover:text-blue-600 flex items-center space-x-2">
+                        <i class="fas fa-wallet"></i>
+                        <span class="hidden md:inline">Accounts</span>
+                    </a>
+                    <a href="transactions.html" class="text-gray-600 hover:text-blue-600 flex items-center space-x-2">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span class="hidden md:inline">Transactions</span>
+                    </a>
+                    <a href="transfer.html" class="text-gray-600 hover:text-blue-600 flex items-center space-x-2">
+                        <i class="fas fa-paper-plane"></i>
+                        <span class="hidden md:inline">Transfer</span>
+                    </a>
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2 focus:outline-none">
+                            <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold" id="userAvatar">JD</div>
+                            <i class="fas fa-chevron-down text-gray-600"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl py-2 hidden group-hover:block z-10">
+                            <a href="profile.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">
+                                <i class="fas fa-user mr-2"></i>Profile
+                            </a>
+                            <a href="#" id="logoutBtn" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Welcome Banner -->
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl p-8 text-white mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2" id="dashboardGreeting">Good morning!</h1>
+                    <p class="text-blue-100">Here's your financial overview</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <div class="text-4xl font-bold" id="totalBalance">$0.00</div>
+                    <div class="text-blue-200">Total Balance</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <a href="transfer.html" class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition text-center group">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-200 transition">
+                    <i class="fas fa-paper-plane text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="font-semibold text-gray-800 mb-1">Send Money</h3>
+                <p class="text-sm text-gray-600">Transfer funds instantly</p>
+            </a>
+            <a href="accounts.html" class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition text-center group">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-green-200 transition">
+                    <i class="fas fa-wallet text-green-600 text-2xl"></i>
+                </div>
+                <h3 class="font-semibold text-gray-800 mb-1">My Accounts</h3>
+                <p class="text-sm text-gray-600">View all accounts</p>
+            </a>
+            <a href="transactions.html" class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition text-center group">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-200 transition">
+                    <i class="fas fa-exchange-alt text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="font-semibold text-gray-800 mb-1">Transactions</h3>
+                <p class="text-sm text-gray-600">View history</p>
+            </a>
+            <a href="profile.html" class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition text-center group">
+                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-orange-200 transition">
+                    <i class="fas fa-user-cog text-orange-600 text-2xl"></i>
+                </div>
+                <h3 class="font-semibold text-gray-800 mb-1">Profile</h3>
+                <p class="text-sm text-gray-600">Manage account</p>
+            </a>
+        </div>
+
+        <!-- Accounts Summary -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Accounts List -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">My Accounts</h2>
+                        <a href="accounts.html" class="text-blue-600 hover:text-blue-800 font-medium">View All</a>
+                    </div>
+                    <div id="accountsList">
+                        <!-- Accounts will be loaded here by JavaScript -->
+                        <div class="text-center py-8 text-gray-500">
+                            <i class="fas fa-wallet text-4xl mb-4 opacity-50"></i>
+                            <p>No accounts found</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="bg-white rounded-xl shadow-md p-6 mt-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Recent Transactions</h2>
+                        <a href="transactions.html" class="text-blue-600 hover:text-blue-800 font-medium">View All</a>
+                    </div>
+                    <div id="recentTransactions">
+                        <!-- Transactions will be loaded here by JavaScript -->
+                        <div class="text-center py-8 text-gray-500">
+                            <i class="fas fa-exchange-alt text-4xl mb-4 opacity-50"></i>
+                            <p>No transactions yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div>
+                <!-- Account Statistics -->
+                <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Statistics</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-gray-600 mb-1">
+                                <span>Income this month</span>
+                                <span id="monthIncome">$0.00</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-gray-600 mb-1">
+                                <span>Expenses this month</span>
+                                <span id="monthExpenses">$0.00</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-red-500 h-2 rounded-full" style="width: 35%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-gray-600 mb-1">
+                                <span>Savings rate</span>
+                                <span id="savingsRate">0%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-500 h-2 rounded-full" style="width: 45%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Transfer -->
+                <div class="bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl shadow-md p-6 text-white">
+                    <h2 class="text-2xl font-bold mb-4">Quick Transfer</h2>
+                    <p class="text-blue-100 mb-6">Send money to frequent contacts</p>
+                    <div class="space-y-4" id="quickContacts">
+                        <!-- Contacts will be loaded here -->
+                        <div class="text-center py-4 text-blue-200">
+                            No contacts yet
+                        </div>
+                    </div>
+                    <a href="transfer.html" class="block w-full bg-white text-blue-600 text-center font-semibold py-3 rounded-lg mt-6 hover:bg-blue-50 transition">
+                        Make a Transfer
+                    </a>
+                </div>
+
+                <!-- Security Status -->
+                <div class="bg-white rounded-xl shadow-md p-6 mt-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Security Status</h2>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-shield-alt text-green-600"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Account Protected</div>
+                                <div class="text-sm text-gray-600">Last login: <span id="lastLogin">Today</span></div>
+                            </div>
+                        </div>
+                        <div class="text-green-600 font-semibold">Active</div>
+                    </div>
+                    <button class="w-full border border-blue-600 text-blue-600 font-semibold py-2 rounded-lg hover:bg-blue-50 transition">
+                        View Security Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p>© 2023 SecureBank. All banking services are simulated for demonstration purposes.</p>
+                <p class="text-gray-400 mt-2 text-sm">This is a demo application. No real financial transactions occur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/bank.js"></script>
+</body>
+</html>

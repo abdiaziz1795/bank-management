@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer Funds | SecureBank</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <a href="dashboard.html" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-university text-white text-xl"></i>
+                        </div>
+                        <span class="text-xl font-bold text-blue-800">SecureBank</span>
+                    </a>
+                    <div class="hidden md:block">
+                        <div class="text-sm text-gray-500">Transfer Funds</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-6">
+                    <a href="dashboard.html" class="text-gray-600 hover:text-blue-600 flex items-center space-x-2">
+                        <i class="fas fa-home"></i>
+                        <span class="hidden md:inline">Dashboard</span>
+                    </a>
+                    <a href="accounts.html" class="text-gray-600 hover:text-blue-600 flex items-center space-x-2">
+                        <i class="fas fa-wallet"></i>
+                        <span class="hidden md:inline">Accounts</span>
+                    </a>
+                    <a href="transactions.html" class="text-gray-600 hover:text-blue-600 flex items-center space-x-2">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span class="hidden md:inline">Transactions</span>
+                    </a>
+                    <a href="transfer.html" class="text-blue-600 font-semibold flex items-center space-x-2">
+                        <i class="fas fa-paper-plane"></i>
+                        <span class="hidden md:inline">Transfer</span>
+                    </a>
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2 focus:outline-none">
+                            <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold" id="userAvatar">JD</div>
+                            <i class="fas fa-chevron-down text-gray-600"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl py-2 hidden group-hover:block z-10">
+                            <a href="profile.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">
+                                <i class="fas fa-user mr-2"></i>Profile
+                            </a>
+                            <a href="#" id="logoutBtn" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="mb-10">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Transfer Funds</h1>
+            <p class="text-gray-600">Send money to other accounts securely</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Transfer Form -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-2xl shadow-md p-8">
+                    <form id="transferForm">
+                        <!-- From Account -->
+                        <div class="mb-8">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">From Account</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="fromAccountSelection">
+                                <!-- Accounts will be loaded here -->
+                                <div class="text-center py-6 col-span-2 text-gray-500">
+                                    <i class="fas fa-wallet text-3xl mb-3 opacity-50"></i>
+                                    <p>No accounts available</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- To Account -->
+                        <div class="mb-8">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">To Account</h3>
+                            <div class="mb-6">
+                                <div class="flex space-x-4 mb-6">
+                                    <button type="button" id="internalBtn" class="flex-1 border border-blue-600 text-blue-600 font-semibold py-3 rounded-lg bg-blue-50">
+                                        Internal Transfer
+                                    </button>
+                                    <button type="button" id="externalBtn" class="flex-1 border border-gray-300 text-gray-700 font-semibold py-3 rounded-lg hover:bg-gray-50">
+                                        External Transfer
+                                    </button>
+                                </div>
+
+                                <!-- Internal Transfer -->
+                                <div id="internalTransfer" class="space-y-6">
+                                    <div>
+                                        <label class="block text-gray-700 font-medium mb-2">Select Account</label>
+                                        <select id="toAccount" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                                            <option value="">Select an account</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- External Transfer -->
+                                <div id="externalTransfer" class="space-y-6 hidden">
+                                    <div>
+                                        <label class="block text-gray-700 font-medium mb-2">Recipient Name</label>
+                                        <input type="text" id="recipientName"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                                            placeholder="Full name of recipient">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 font-medium mb-2">Account Number</label>
+                                        <input type="text" id="accountNumber"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                                            placeholder="Recipient's account number">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 font-medium mb-2">Bank Name</label>
+                                        <input type="text" id="bankName"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                                            placeholder="Recipient's bank name">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Amount & Details -->
+                        <div class="mb-10">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Amount & Details</h3>
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Amount</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <span class="text-gray-700 font-bold">$</span>
+                                        </div>
+                                        <input type="number" id="amount" required min="0" step="0.01"
+                                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-2xl font-bold"
+                                            placeholder="0.00">
+                                    </div>
+                                    <div class="mt-2 text-sm text-gray-500">Available balance: <span id="availableBalance">$0.00</span></div>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Description (Optional)</label>
+                                    <input type="text" id="description"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                                        placeholder="e.g., Rent payment, Gift, etc.">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit"
+                            class="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold py-4 rounded-lg hover:from-blue-700 hover:to-blue-800 transition text-lg shadow-lg">
+                            <i class="fas fa-paper-plane mr-2"></i> Make Transfer
+                        </button>
+
+                        <div id="transferMessage" class="hidden p-4 rounded-lg mt-6 text-center font-medium"></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div>
+                <!-- Transfer Limits -->
+                <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Transfer Limits</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Daily Limit</span>
+                            <span class="font-semibold">$10,000</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Per Transaction</span>
+                            <span class="font-semibold">$5,000</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Monthly Limit</span>
+                            <span class="font-semibold">$50,000</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-shield-alt text-blue-500 mr-3"></i>
+                            <span class="text-sm text-blue-700">Transfers are secured with 256-bit encryption</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transfers -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Recent Transfers</h3>
+                    <div id="recentTransfers" class="space-y-4">
+                        <!-- Recent transfers will be loaded here -->
+                        <div class="text-center py-6 text-gray-500">
+                            <i class="fas fa-exchange-alt text-3xl mb-3 opacity-50"></i>
+                            <p class="text-sm">No recent transfers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Tips -->
+                <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl shadow-md p-6 mt-8 text-white">
+                    <h3 class="text-xl font-bold mb-3">Transfer Tips</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mr-2 mt-1"></i>
+                            <span>Double-check account details</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mr-2 mt-1"></i>
+                            <span>Transfers are usually instant</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mr-2 mt-1"></i>
+                            <span>Save frequent recipients for faster transfers</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">Confirm Transfer</h3>
+                    <button id="closeConfirmationBtn" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                
+                <div id="confirmationDetails" class="space-y-4 mb-8">
+                    <!-- Confirmation details will be loaded here -->
+                </div>
+
+                <div class="flex space-x-4">
+                    <button id="confirmTransferBtn" class="flex-1 bg-green-600 text-white font-semibold py-3 rounded-lg hover:bg-green-700 transition">
+                        Confirm & Send
+                    </button>
+                    <button id="cancelTransferBtn" class="flex-1 border border-gray-300 text-gray-700 font-semibold py-3 rounded-lg hover:bg-gray-50 transition">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl w-full max-w-md">
+            <div class="p-8 text-center">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-check text-green-600 text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-3">Transfer Successful!</h3>
+                <p class="text-gray-600 mb-6">Your funds have been transferred successfully.</p>
+                <div id="successDetails" class="mb-8 p-4 bg-gray-50 rounded-lg">
+                    <!-- Success details will be loaded here -->
+                </div>
+                <div class="flex space-x-4">
+                    <button id="viewTransactionBtn" class="flex-1 bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition">
+                        View Transaction
+                    </button>
+                    <button id="closeSuccessBtn" class="flex-1 border border-gray-300 text-gray-700 font-semibold py-3 rounded-lg hover:bg-gray-50 transition">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p>© 2023 SecureBank. All banking services are simulated for demonstration purposes.</p>
+                <p class="text-gray-400 mt-2 text-sm">This is a demo application. No real financial transactions occur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/bank.js"></script>
+</body>
+</html>

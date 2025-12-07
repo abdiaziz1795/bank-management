@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank | Digital Banking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-gray-100 font-sans min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-university text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold text-blue-800">SecureBank</span>
+            </div>
+            <div class="space-x-6">
+                <a href="index.html" class="text-blue-600 font-semibold hover:text-blue-800">Home</a>
+                <a href="login.html" class="text-gray-600 hover:text-blue-600 font-medium">Login</a>
+                <a href="register.html" class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 font-medium transition">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="container mx-auto px-4 py-16">
+        <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-5xl font-bold text-gray-900 mb-6 leading-tight">
+                    Modern Banking <span class="text-blue-600">Made Simple</span>
+                </h1>
+                <p class="text-gray-600 text-lg mb-8">
+                    Experience seamless digital banking with SecureBank. Manage your accounts, transfer funds, and track transactions all in one place.
+                </p>
+                <div class="space-x-4">
+                    <a href="register.html" class="bg-blue-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:bg-blue-700 transition inline-block">
+                        Get Started <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="login.html" class="bg-white text-blue-600 border border-blue-600 px-8 py-3 rounded-lg text-lg font-semibold hover:bg-blue-50 transition inline-block">
+                        Sign In
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <div class="w-96 h-96 bg-gradient-to-r from-blue-500 to-blue-700 rounded-full opacity-10"></div>
+                    <div class="absolute top-0 left-0 w-full h-full flex items-center justify-center">
+                        <div class="bg-white p-8 rounded-2xl shadow-2xl w-80 transform rotate-3">
+                            <div class="flex justify-between items-center mb-6">
+                                <div class="text-blue-900">
+                                    <div class="text-sm opacity-80">SecureBank</div>
+                                    <div class="font-bold text-xl">Premium Account</div>
+                                </div>
+                                <div class="w-12 h-8 bg-gradient-to-r from-blue-500 to-blue-700 rounded"></div>
+                            </div>
+                            <div class="text-2xl font-mono font-bold mb-2">**** **** **** 5678</div>
+                            <div class="flex justify-between text-gray-600">
+                                <div>John Doe</div>
+                                <div>08/28</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="bg-white py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Why Choose SecureBank?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-blue-50 to-white p-8 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Bank-Level Security</h3>
+                    <p class="text-gray-600">Your data is protected with 256-bit encryption and multi-factor authentication.</p>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-white p-8 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-bolt text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Instant Transfers</h3>
+                    <p class="text-gray-600">Send money to anyone, anywhere in seconds with our real-time transfer system.</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-50 to-white p-8 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Smart Analytics</h3>
+                    <p class="text-gray-600">Track your spending patterns and get personalized financial insights.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-university text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold">SecureBank</span>
+                    </div>
+                    <p class="text-gray-400">© 2023 SecureBank. All rights reserved.</p>
+                </div>
+                <div class="text-gray-400">
+                    <p><i class="fas fa-envelope mr-2"></i> support@securebank.com</p>
+                    <p class="mt-2"><i class="fas fa-phone mr-2"></i> +1 (800) 123-4567</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/bank.js"></script>
+</body>
+</html>
